@@ -1,0 +1,2147 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schulgenossenschaft Digital - Lernmaterial Plattform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }        :root {
+            --primary: #00897B;
+            --primary-light: #26C6DA;
+            --primary-dark: #00695C;
+            --accent: #FF6F00;
+            --success: #00C853;
+            --danger: #D32F2F;
+            --warning: #FBC02D;
+            --bg: #F5F7FA;
+            --bg-dark: #ECEFF1;
+            --surface: #FFFFFF;
+            --text: #212121;
+            --text-light: #757575;
+            --text-lighter: #9E9E9E;
+            --border: #E0E0E0;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12);
+            --shadow-xl: 0 20px 48px rgba(0, 0, 0, 0.15);
+            --gradient-primary: linear-gradient(135deg, #00897B 0%, #00695C 100%);
+            --gradient-accent: linear-gradient(135deg, #26C6DA 0%, #00897B 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* ==================== AUTH SCREEN ==================== */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-primary);
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .auth-box {
+            background: var(--surface);
+            border-radius: 20px;
+            padding: 3.5rem;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(10px);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .auth-logo {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .auth-box h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        .auth-box p {
+            color: var(--text-light);
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: var(--surface);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(0, 137, 123, 0.1);
+            background: var(--surface);
+        }
+
+        .btn {
+            padding: 0.95rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            width: 100%;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: var(--bg-dark);
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #00B84A;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #C62828;
+        }
+
+        .btn-sm {
+            padding: 0.6rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .toggle-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .toggle-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .toggle-link a:hover {
+            color: var(--primary-light);
+        }
+
+        .demo-info {
+            background: linear-gradient(135deg, rgba(0, 137, 123, 0.08) 0%, rgba(38, 198, 218, 0.08) 100%);
+            padding: 1.25rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .demo-info strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .demo-info div {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            margin: 0.4rem 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* ==================== MAIN APP ==================== */
+        .app-wrapper {
+            display: flex;
+            height: 100vh;
+            background: var(--bg);
+        }
+
+        .sidebar {
+            width: 280px;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-header {
+            padding: 2rem 1.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            text-align: center;
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .sidebar-header p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 1.5rem 0;
+        }
+
+        .nav-item {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            color: var(--text);
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .nav-item:hover {
+            background: var(--bg);
+            border-left-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .nav-item.active {
+            background: rgba(0, 137, 123, 0.08);
+            color: var(--primary);
+            border-left-color: var(--primary);
+            font-weight: 600;
+        }
+
+        .sidebar-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2.5rem;
+            background: var(--bg);
+        }
+
+        .page-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .page-header p {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        /* ==================== CARDS & COMPONENTS ==================== */
+        .card {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 1rem 0;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* ==================== MATERIAL GRID ==================== */
+        .material-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .material-card {
+            background: var(--surface);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .material-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .material-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient-accent);
+            z-index: 1;
+        }
+
+        .material-header {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 1.5rem;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .material-subject {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .material-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 0.75rem 0 0 0;
+            word-break: break-word;
+        }
+
+        .material-body {
+            padding: 1.5rem;
+            flex: 1;
+        }
+
+        .material-meta {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .material-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .stars {
+            color: #FFC107;
+            font-size: 1.1rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .badge-class {
+            background: rgba(0, 137, 123, 0.12);
+            color: var(--primary);
+        }
+
+        .badge-type {
+            background: rgba(0, 200, 83, 0.12);
+            color: var(--success);
+        }
+
+        .badge-approved {
+            background: rgba(0, 200, 83, 0.12);
+            color: var(--success);
+        }
+
+        .material-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: auto;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .material-actions button {
+            flex: 1;
+            padding: 0.7rem;
+            font-size: 0.85rem;
+        }
+
+        /* ==================== FILTERS ==================== */
+        .filter-bar {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 16px;
+            margin-bottom: 2.5rem;
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .filter-bar select,
+        .filter-bar input {
+            padding: 0.75rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            background: var(--surface);
+            color: var(--text);
+        }
+
+        .filter-bar select:focus,
+        .filter-bar input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 137, 123, 0.1);
+        }
+
+        .search-box {
+            grid-column: 1 / -1;
+        }
+
+        /* ==================== UPLOAD AREA ==================== */
+        .upload-area {
+            border: 3px dashed var(--primary);
+            border-radius: 16px;
+            padding: 3rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: linear-gradient(135deg, rgba(0, 137, 123, 0.03) 0%, rgba(38, 198, 218, 0.03) 100%);
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary-light);
+            background: linear-gradient(135deg, rgba(0, 137, 123, 0.08) 0%, rgba(38, 198, 218, 0.08) 100%);
+            transform: translateY(-2px);
+        }
+
+        .upload-area.active {
+            border-color: var(--success);
+            background: rgba(0, 200, 83, 0.08);
+        }
+
+        .upload-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .upload-area h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .upload-area p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .upload-input {
+            display: none;
+        }
+
+        /* ==================== MODAL ==================== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            background: var(--surface);
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 650px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .modal-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .modal-meta {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .modal-close {
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-lighter);
+            transition: color 0.3s;
+            padding: 0;
+            background: none;
+            border: none;
+        }
+
+        .modal-close:hover {
+            color: var(--text);
+        }
+
+        /* ==================== TOAST ==================== */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            padding: 1.25rem 1.75rem;
+            border-radius: 12px;
+            color: white;
+            box-shadow: var(--shadow-lg);
+            animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2000;
+            font-weight: 600;
+        }
+
+        .toast.success {
+            background: var(--success);
+        }
+
+        .toast.error {
+            background: var(--danger);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* ==================== TABS ==================== */
+        .tabs {
+            display: flex;
+            gap: 2rem;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 2.5rem;
+        }
+
+        .tab {
+            padding: 1rem 0;
+            cursor: pointer;
+            color: var(--text-light);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .tab:hover {
+            color: var(--primary);
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 240px;
+            }
+
+            .main-content {
+                padding: 1.5rem;
+            }
+
+            .material-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .app-wrapper {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                flex-direction: row;
+            }
+
+            .sidebar-header {
+                padding: 1rem;
+                text-align: left;
+            }
+
+            .sidebar-nav {
+                display: flex;
+                flex: 1;
+                padding: 0;
+                overflow-x: auto;
+            }
+
+            .nav-item {
+                flex: 0 0 auto;
+                padding: 0.75rem 1rem;
+                border-left: none;
+                border-bottom: 3px solid transparent;
+            }
+
+            .nav-item.active {
+                border-left: none;
+                border-bottom-color: var(--primary);
+            }
+
+            .main-content {
+                padding: 1rem;
+            }
+
+            .material-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-bar {
+                grid-template-columns: 1fr;
+                padding: 1.5rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.6rem;
+            }
+
+            .auth-box {
+                padding: 2rem;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(42, 138, 153, 0.1);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: var(--border);
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            background: #d5dbdb;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #229954;
+        }
+
+        .toggle-link {
+            text-align: center;
+            margin-top: 1rem;
+            color: var(--text-light);
+        }
+
+        .toggle-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Main App */
+        .app-wrapper {
+            display: flex;
+            height: 100vh;
+            background: var(--bg);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow);
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .sidebar-header p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 1rem 0;
+        }
+
+        .nav-item {
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            color: var(--text);
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .nav-item:hover {
+            background: var(--bg);
+            border-left-color: var(--primary);
+        }
+
+        .nav-item.active {
+            background: rgba(42, 138, 153, 0.1);
+            color: var(--primary);
+            border-left-color: var(--primary);
+            font-weight: 600;
+        }
+
+        .sidebar-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .logout-btn {
+            width: 100%;
+            background: var(--danger);
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--text-light);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+
+        .tab {
+            padding: 1rem;
+            cursor: pointer;
+            color: var(--text-light);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .tab:hover {
+            color: var(--primary);
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        /* Upload Card */
+        .upload-area {
+            border: 2px dashed var(--primary);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(42, 138, 153, 0.02);
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary-dark);
+            background: rgba(42, 138, 153, 0.05);
+        }
+
+        .upload-area.active {
+            border-color: var(--success);
+            background: rgba(39, 174, 96, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .upload-input {
+            display: none;
+        }
+
+        /* Material Grid */
+        .material-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .material-card {
+            background: var(--surface);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .material-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .material-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 1rem;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .material-subject {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .material-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0.5rem 0 0 0;
+            word-break: break-word;
+        }
+
+        .material-body {
+            padding: 1rem;
+            flex: 1;
+        }
+
+        .material-meta {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 0.75rem;
+            line-height: 1.5;
+        }
+
+        .material-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .stars {
+            color: #f39c12;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge-class {
+            background: rgba(42, 138, 153, 0.1);
+            color: var(--primary);
+        }
+
+        .badge-type {
+            background: rgba(39, 174, 96, 0.1);
+            color: var(--success);
+        }
+
+        .badge-approved {
+            background: rgba(39, 174, 96, 0.15);
+            color: var(--success);
+        }
+
+        .material-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .material-actions button {
+            flex: 1;
+            padding: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        /* Filter Bar */
+        .filter-bar {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .filter-bar select {
+            padding: 0.5rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .search-box {
+            grid-column: 1 / -1;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .modal-close:hover {
+            color: var(--text);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            color: white;
+            box-shadow: var(--shadow-lg);
+            animation: slideIn 0.3s ease;
+            z-index: 2000;
+        }
+
+        .toast.success {
+            background: var(--success);
+        }
+
+        .toast.error {
+            background: var(--danger);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .app-wrapper {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                flex-direction: row;
+            }
+
+            .sidebar-nav {
+                display: flex;
+                flex: 1;
+                padding: 0;
+            }
+
+            .nav-item {
+                flex: 1;
+                padding: 1rem 0.5rem;
+                text-align: center;
+                border-left: none;
+                border-bottom: 3px solid transparent;
+            }
+
+            .nav-item.active {
+                border-left: none;
+                border-bottom-color: var(--primary);
+            }
+
+            .main-content {
+                padding: 1rem;
+            }
+
+            .material-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-bar {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Auth Screen -->
+    <div id="authScreen" class="auth-container">
+        <div class="auth-box">
+            <h1>📚 Schulgenossenschaft</h1>
+            <p>Digitale Lernmaterial Plattform</p>
+            
+            <!-- Login Form -->
+            <div id="loginForm">
+                <h3 style="margin-bottom: 1.5rem;">Anmelden</h3>
+                <div class="form-group">
+                    <label class="form-label">Email:</label>
+                    <input type="email" id="loginEmail" class="form-input" placeholder="deine@schule.de">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Passwort:</label>
+                    <input type="password" id="loginPassword" class="form-input" placeholder="Passwort">
+                </div>
+                <button class="btn btn-primary" onclick="login()">Anmelden</button>
+                <div class="toggle-link">
+                    Noch kein Konto? <a onclick="toggleAuthForm()">Registrieren</a>
+                </div>
+                <div style="background: #f0f4f8; padding: 1rem; border-radius: 8px; margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-light);">
+                    <strong>Demo-Accounts:</strong><br>
+                    👨‍🎓 Student: test@schule.de / Test123!<br>
+                    👨‍💼 Admin: admin@schule.de / Admin123!
+                </div>
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerForm" style="display: none;">
+                <h3 style="margin-bottom: 1.5rem;">Registrieren</h3>
+                <div class="form-group">
+                    <label class="form-label">Name:</label>
+                    <input type="text" id="registerName" class="form-input" placeholder="Dein Name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email:</label>
+                    <input type="email" id="registerEmail" class="form-input" placeholder="deine@schule.de">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Passwort:</label>
+                    <input type="password" id="registerPassword" class="form-input" placeholder="Passwort">
+                </div>
+                <button class="btn btn-primary" onclick="register()">Registrieren</button>
+                <div class="toggle-link">
+                    Hast du schon ein Konto? <a onclick="toggleAuthForm()">Anmelden</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="appScreen" style="display: none;" class="app-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>📚 Schulgenossenschaft</h2>
+                <p id="userRole">Schüler</p>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-item active" onclick="switchPage('dashboard')">📊 Dashboard</div>
+                <div class="nav-item" onclick="switchPage('materials')">📚 Materialien</div>
+                <div class="nav-item" onclick="switchPage('upload')">📤 Hochladen</div>
+                <div class="nav-item" onclick="switchPage('myMaterials')">📝 Meine Dateien</div>
+                <div class="nav-item" onclick="switchPage('leaderboard')">🏆 Bestenliste</div>
+                <div id="adminNav" style="display: none;">
+                    <div class="nav-item" onclick="switchPage('admin')">⚙️ Admin Panel</div>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary logout-btn" onclick="logout()">Abmelden</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <div id="dashboardPage" class="tab-content active">
+                <div class="page-header">
+                    <h1>Willkommen! 👋</h1>
+                    <p id="welcomeText">Entdecke Lernmaterialien von deinen Mitschülern</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalMaterials">0</div>
+                        <div class="stat-label">Materialien</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalDownloads">0</div>
+                        <div class="stat-label">Downloads (gesamt)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="myDownloads">0</div>
+                        <div class="stat-label">Meine Downloads</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="myUploads">0</div>
+                        <div class="stat-label">Meine Uploads</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">🔥 Trending Materialien</div>
+                    </div>
+                    <div id="trendingMaterials" class="material-grid"></div>
+                </div>
+            </div>
+
+            <!-- Materials Page -->
+            <div id="materialsPage" class="tab-content">
+                <div class="page-header">
+                    <h1>📚 Materialien durchsuchen</h1>
+                    <p>Finde Lernzettel, Klausuren und Zusammenfassungen</p>
+                </div>
+
+                <div class="filter-bar">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="🔍 Nach Titel oder Thema suchen..." onkeyup="filterMaterials()">
+                    </div>
+                    <select id="classFilter" onchange="filterMaterials()">
+                        <option value="">Alle Klassen</option>
+                        <option value="9">Klasse 9</option>
+                        <option value="10">Klasse 10</option>
+                        <option value="11">Klasse 11</option>
+                        <option value="12">Klasse 12</option>
+                        <option value="13">Klasse 13</option>
+                    </select>
+                    <select id="subjectFilter" onchange="filterMaterials()">
+                        <option value="">Alle Fächer</option>
+                        <option value="Mathematik">Mathematik</option>
+                        <option value="Deutsch">Deutsch</option>
+                        <option value="Englisch">Englisch</option>
+                        <option value="Biologie">Biologie</option>
+                        <option value="Chemie">Chemie</option>
+                        <option value="Physik">Physik</option>
+                        <option value="Geschichte">Geschichte</option>
+                    </select>
+                    <select id="typeFilter" onchange="filterMaterials()">
+                        <option value="">Alle Typen</option>
+                        <option value="Lernzettel">Lernzettel</option>
+                        <option value="Zusammenfassung">Zusammenfassung</option>
+                        <option value="Klausur">Klausur</option>
+                        <option value="Skript">Skript</option>
+                    </select>
+                </div>
+
+                <div id="materialsList" class="material-grid"></div>
+            </div>
+
+            <!-- Upload Page -->
+            <div id="uploadPage" class="tab-content">
+                <div class="page-header">
+                    <h1>📤 Material hochladen</h1>
+                    <p>Teile deine Lernmaterialien mit der Schule</p>
+                </div>
+
+                <div class="card">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">📁</div>
+                        <h3 style="margin: 1rem 0 0.5rem;">Datei hier hinziehen</h3>
+                        <p style="color: var(--text-light); margin-bottom: 1rem;">oder klicken zum Auswählen</p>
+                        <button class="btn btn-primary btn-sm">Datei auswählen</button>
+                        <input type="file" id="uploadInput" class="upload-input">
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Material Informationen</div>
+                    <div style="margin-top: 1.5rem;">
+                        <div class="form-group">
+                            <label class="form-label">Titel:</label>
+                            <input type="text" id="materialTitle" class="form-input" placeholder="z.B. Trigonometrie Lernzettel">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Beschreibung:</label>
+                            <textarea id="materialDescription" class="form-input" placeholder="Was beinhaltet dein Material?" style="min-height: 100px;"></textarea>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
+                            <div class="form-group">
+                                <label class="form-label">Klasse:</label>
+                                <select id="materialClass" class="form-input">
+                                    <option value="">Wähle Klasse</option>
+                                    <option value="9">Klasse 9</option>
+                                    <option value="10">Klasse 10</option>
+                                    <option value="11">Klasse 11</option>
+                                    <option value="12">Klasse 12</option>
+                                    <option value="13">Klasse 13</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Fach:</label>
+                                <select id="materialSubject" class="form-input">
+                                    <option value="">Wähle Fach</option>
+                                    <option value="Mathematik">Mathematik</option>
+                                    <option value="Deutsch">Deutsch</option>
+                                    <option value="Englisch">Englisch</option>
+                                    <option value="Biologie">Biologie</option>
+                                    <option value="Chemie">Chemie</option>
+                                    <option value="Physik">Physik</option>
+                                    <option value="Geschichte">Geschichte</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Typ:</label>
+                                <select id="materialType" class="form-input">
+                                    <option value="">Wähle Typ</option>
+                                    <option value="Lernzettel">Lernzettel</option>
+                                    <option value="Zusammenfassung">Zusammenfassung</option>
+                                    <option value="Klausur">Klausur</option>
+                                    <option value="Skript">Skript</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="btn btn-success" onclick="uploadMaterial()" style="width: 100%; margin-top: 1rem;">✓ Hochladen</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Materials Page -->
+            <div id="myMaterialsPage" class="tab-content">
+                <div class="page-header">
+                    <h1>📝 Meine hochgeladenen Materialien</h1>
+                    <p>Verwalte deine Uploads und Statistiken</p>
+                </div>
+                <div id="myMaterialsList" class="material-grid"></div>
+            </div>
+
+            <!-- Leaderboard Page -->
+            <div id="leaderboardPage" class="tab-content">
+                <div class="page-header">
+                    <h1>🏆 Bestenliste</h1>
+                    <p>Top Uploader dieser Woche</p>
+                </div>
+                <div class="card">
+                    <div id="leaderboardList"></div>
+                </div>
+            </div>
+
+            <!-- Admin Page -->
+            <div id="adminPage" class="tab-content">
+                <div class="page-header">
+                    <h1>⚙️ Admin Panel</h1>
+                    <p>Systemverwaltung und Moderation</p>
+                </div>
+
+                <div class="tabs">
+                    <div class="tab active" onclick="switchAdminTab('stats')">📊 Statistiken</div>
+                    <div class="tab" onclick="switchAdminTab('users')">👥 Benutzer</div>
+                    <div class="tab" onclick="switchAdminTab('moderation')">🛡️ Moderation</div>
+                </div>
+
+                <!-- Stats Tab -->
+                <div id="statsTab" class="tab-content active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="adminTotalUsers">0</div>
+                            <div class="stat-label">Benutzer</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="adminTotalMaterials">0</div>
+                            <div class="stat-label">Materialien</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="adminTotalDownloads">0</div>
+                            <div class="stat-label">Downloads</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="adminPendingApprovals">0</div>
+                            <div class="stat-label">Genehmigungen ausstehend</div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Top Fächer</div>
+                        <div id="topSubjects" style="margin-top: 1rem;"></div>
+                    </div>
+                </div>
+
+                <!-- Users Tab -->
+                <div id="usersTab" class="tab-content">
+                    <div class="card">
+                        <div class="card-title">Benutzerverwaltung</div>
+                        <div id="usersList" style="margin-top: 1.5rem;"></div>
+                    </div>
+                </div>
+
+                <!-- Moderation Tab -->
+                <div id="moderationTab" class="tab-content">
+                    <div class="card">
+                        <div class="card-title">Zu genehmigende Materialien</div>
+                        <div id="moderationQueue" style="margin-top: 1.5rem;"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Material Detail Modal -->
+    <div id="materialModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <div class="modal-title" id="modalTitle"></div>
+                    <div style="color: var(--text-light); font-size: 0.9rem; margin-top: 0.5rem;" id="modalMeta"></div>
+                </div>
+                <div class="modal-close" onclick="closeMaterialModal()">&times;</div>
+            </div>
+            <div id="modalBody" style="margin-bottom: 1.5rem;"></div>
+            <div id="modalRatings" style="margin-bottom: 1.5rem;"></div>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn btn-success" onclick="downloadMaterial()" style="flex: 1;">⬇️ Download</button>
+                <button class="btn btn-primary" onclick="rateMaterial()" style="flex: 1;">⭐ Bewerten</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // App State
+        let currentUser = null;
+        let materials = [];
+        let users = [];
+        let currentMaterialId = null;
+
+        // Demo Data
+        const demoUsers = [
+            { id: 1, name: 'Test Student', email: 'test@schule.de', password: 'Test123!', role: 'student', uploads: 3, downloads: 15 },
+            { id: 2, name: 'Admin User', email: 'admin@schule.de', password: 'Admin123!', role: 'admin', uploads: 0, downloads: 0 }
+        ];
+
+        const demoMaterials = [
+            { id: 1, title: 'Trigonometrie Lernzettel', subject: 'Mathematik', class: '11', type: 'Lernzettel', uploader: 'Test Student', uploaderId: 1, description: 'Umfassender Lernzettel zur Trigonometrie mit Beispielen', rating: 4.8, reviews: 12, downloads: 45, status: 'approved' },
+            { id: 2, title: 'Französische Revolution Zusammenfassung', subject: 'Geschichte', class: '10', type: 'Zusammenfassung', uploader: 'Test Student', uploaderId: 1, description: 'Detaillierte Zusammenfassung der Französischen Revolution', rating: 4.5, reviews: 8, downloads: 32, status: 'approved' },
+            { id: 3, title: 'Biologie Klausur Lösung', subject: 'Biologie', class: '12', type: 'Klausur', uploader: 'Test Student', uploaderId: 1, description: 'Lösung zur Biologie Abiklausur 2024', rating: 4.9, reviews: 18, downloads: 67, status: 'approved' },
+            { id: 4, title: 'Englisch Vokabeln Chemie', subject: 'Englisch', class: '9', type: 'Lernzettel', uploader: 'Test Student', uploaderId: 1, description: 'Wichtige englische Fachbegriffe aus der Chemie', rating: 4.2, reviews: 6, downloads: 23, status: 'approved' }
+        ];
+
+        // Init
+        users = JSON.parse(JSON.stringify(demoUsers));
+        materials = JSON.parse(JSON.stringify(demoMaterials));
+
+        // Auth Functions
+        function toggleAuthForm() {
+            document.getElementById('loginForm').style.display = document.getElementById('loginForm').style.display === 'none' ? 'block' : 'none';
+            document.getElementById('registerForm').style.display = document.getElementById('registerForm').style.display === 'none' ? 'block' : 'none';
+        }
+
+        function login() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const user = users.find(u => u.email === email && u.password === password);
+            if (user) {
+                currentUser = user;
+                showApp();
+                showToast('✅ Angemeldet als ' + user.name, 'success');
+            } else {
+                showToast('❌ Email oder Passwort falsch', 'error');
+            }
+        }
+
+        function register() {
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+
+            if (name && email && password) {
+                const newUser = {
+                    id: users.length + 1,
+                    name,
+                    email,
+                    password,
+                    role: 'student',
+                    uploads: 0,
+                    downloads: 0
+                };
+                users.push(newUser);
+                currentUser = newUser;
+                showApp();
+                showToast('✅ Willkommen, ' + name + '!', 'success');
+            } else {
+                showToast('❌ Alle Felder ausfüllen', 'error');
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            document.getElementById('authScreen').style.display = 'flex';
+            document.getElementById('appScreen').style.display = 'none';
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('registerForm').style.display = 'none';
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+            showToast('👋 Abgemeldet', 'success');
+        }
+
+        function showApp() {
+            document.getElementById('authScreen').style.display = 'none';
+            document.getElementById('appScreen').style.display = 'flex';
+            document.getElementById('userRole').textContent = currentUser.role === 'admin' ? '🔑 Admin' : '👨‍🎓 Schüler';
+            document.getElementById('welcomeText').textContent = `Hallo ${currentUser.name}!`;
+            document.getElementById('adminNav').style.display = currentUser.role === 'admin' ? 'block' : 'none';
+            updateDashboard();
+            updateMaterialsList();
+            updateLeaderboard();
+            if (currentUser.role === 'admin') updateAdminPanel();
+        }
+
+        // Navigation
+        function switchPage(page) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            
+            const pageId = page + 'Page';
+            const el = document.getElementById(pageId);
+            if (el) el.classList.add('active');
+            
+            event.target.classList.add('active');
+
+            if (page === 'dashboard') updateDashboard();
+            if (page === 'materials') updateMaterialsList();
+            if (page === 'myMaterials') updateMyMaterials();
+            if (page === 'leaderboard') updateLeaderboard();
+            if (page === 'admin') updateAdminPanel();
+        }
+
+        // Dashboard
+        function updateDashboard() {
+            document.getElementById('totalMaterials').textContent = materials.length;
+            const totalDownloads = materials.reduce((sum, m) => sum + m.downloads, 0);
+            document.getElementById('totalDownloads').textContent = totalDownloads;
+            document.getElementById('myDownloads').textContent = currentUser.downloads || 0;
+            document.getElementById('myUploads').textContent = materials.filter(m => m.uploaderId === currentUser.id).length;
+
+            const trending = [...materials].sort((a, b) => b.downloads - a.downloads).slice(0, 4);
+            document.getElementById('trendingMaterials').innerHTML = trending.map(m => createMaterialCard(m)).join('');
+        }
+
+        // Materials List
+        function updateMaterialsList() {
+            filterMaterials();
+        }
+
+        function filterMaterials() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const classFilter = document.getElementById('classFilter').value;
+            const subjectFilter = document.getElementById('subjectFilter').value;
+            const typeFilter = document.getElementById('typeFilter').value;
+
+            const filtered = materials.filter(m =>
+                m.status === 'approved' &&
+                (m.title.toLowerCase().includes(search) || m.description.toLowerCase().includes(search)) &&
+                (!classFilter || m.class === classFilter) &&
+                (!subjectFilter || m.subject === subjectFilter) &&
+                (!typeFilter || m.type === typeFilter)
+            );
+
+            document.getElementById('materialsList').innerHTML = filtered.map(m => createMaterialCard(m)).join('');
+        }
+
+        // Create Material Card
+        function createMaterialCard(material) {
+            return `
+                <div class="material-card" onclick="openMaterialModal(${material.id})">
+                    <div class="material-header">
+                        <div class="material-subject">${material.subject}</div>
+                        <div class="material-title">${material.title}</div>
+                    </div>
+                    <div class="material-body">
+                        <div class="material-meta">
+                            <strong>${material.uploader}</strong> • ${material.class}<br>
+                            ${material.downloads} Downloads
+                        </div>
+                        <div class="material-rating">
+                            <span class="stars">★★★★★</span>
+                            <span>${material.rating}</span>
+                            <span>(${material.reviews})</span>
+                        </div>
+                        <div>
+                            <span class="badge badge-class">Klasse ${material.class}</span>
+                            <span class="badge badge-type">${material.type}</span>
+                            <span class="badge badge-approved">✓ Geprüft</span>
+                        </div>
+                    </div>
+                    <div class="material-actions">
+                        <button class="btn btn-primary btn-sm">👁️ Ansehen</button>
+                        <button class="btn btn-success btn-sm" onclick="event.stopPropagation(); downloadMaterial(${material.id})">⬇️ Download</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Upload
+        const uploadArea = document.getElementById('uploadArea');
+        const uploadInput = document.getElementById('uploadInput');
+
+        uploadArea.addEventListener('click', () => uploadInput.click());
+        uploadArea.addEventListener('dragover', e => {
+            e.preventDefault();
+            uploadArea.classList.add('active');
+        });
+        uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('active'));
+        uploadArea.addEventListener('drop', e => {
+            e.preventDefault();
+            uploadArea.classList.remove('active');
+            if (e.dataTransfer.files.length > 0) {
+                document.getElementById('materialTitle').focus();
+            }
+        });
+
+        function uploadMaterial() {
+            const title = document.getElementById('materialTitle').value;
+            const description = document.getElementById('materialDescription').value;
+            const materialClass = document.getElementById('materialClass').value;
+            const subject = document.getElementById('materialSubject').value;
+            const type = document.getElementById('materialType').value;
+
+            if (!title || !materialClass || !subject || !type) {
+                showToast('❌ Alle Felder ausfüllen', 'error');
+                return;
+            }
+
+            const newMaterial = {
+                id: materials.length + 1,
+                title,
+                description,
+                subject,
+                class: materialClass,
+                type,
+                uploader: currentUser.name,
+                uploaderId: currentUser.id,
+                rating: 0,
+                reviews: 0,
+                downloads: 0,
+                status: currentUser.role === 'admin' ? 'approved' : 'pending'
+            };
+
+            materials.push(newMaterial);
+            document.getElementById('materialTitle').value = '';
+            document.getElementById('materialDescription').value = '';
+            document.getElementById('materialClass').value = '';
+            document.getElementById('materialSubject').value = '';
+            document.getElementById('materialType').value = '';
+            
+            showToast('✅ Material hochgeladen!', 'success');
+            switchPage('myMaterials');
+        }
+
+        // My Materials
+        function updateMyMaterials() {
+            const myMats = materials.filter(m => m.uploaderId === currentUser.id);
+            document.getElementById('myMaterialsList').innerHTML = myMats.length === 0 
+                ? '<p style="text-align: center; color: var(--text-light); grid-column: 1 / -1;">Du hast noch keine Materialien hochgeladen</p>'
+                : myMats.map(m => createMaterialCard(m)).join('');
+        }
+
+        // Modal
+        function openMaterialModal(materialId) {
+            currentMaterialId = materialId;
+            const material = materials.find(m => m.id === materialId);
+            
+            document.getElementById('modalTitle').textContent = material.title;
+            document.getElementById('modalMeta').textContent = `${material.uploader} • Klasse ${material.class} • ${material.type}`;
+            document.getElementById('modalBody').innerHTML = `
+                <div style="color: var(--text-light); line-height: 1.8;">
+                    <p><strong>Beschreibung:</strong></p>
+                    <p>${material.description}</p>
+                    <p style="margin-top: 1rem;"><strong>📊 Statistiken:</strong></p>
+                    <p>${material.downloads} Downloads • ${material.reviews} Bewertungen</p>
+                </div>
+            `;
+            document.getElementById('modalRatings').innerHTML = `
+                <div style="background: var(--bg); padding: 1rem; border-radius: 8px;">
+                    <strong>⭐ Bewertung: ${material.rating}/5.0</strong>
+                    <div style="margin-top: 0.5rem; color: var(--text-light); font-size: 0.9rem;">
+                        ${material.reviews} Bewertungen von Schülern
+                    </div>
+                </div>
+            `;
+            document.getElementById('materialModal').classList.add('active');
+        }
+
+        function closeMaterialModal() {
+            document.getElementById('materialModal').classList.remove('active');
+        }
+
+        function downloadMaterial(materialId = currentMaterialId) {
+            const material = materials.find(m => m.id === materialId);
+            material.downloads++;
+            currentUser.downloads = (currentUser.downloads || 0) + 1;
+            showToast(`⬇️ ${material.title} heruntergeladen!`, 'success');
+            updateDashboard();
+        }
+
+        function rateMaterial() {
+            const rating = prompt('Bewertung 1-5 Sterne:', '5');
+            if (rating && rating >= 1 && rating <= 5) {
+                const material = materials.find(m => m.id === currentMaterialId);
+                material.rating = (material.rating + parseInt(rating)) / 2;
+                material.reviews++;
+                showToast('⭐ Danke für deine Bewertung!', 'success');
+                openMaterialModal(currentMaterialId);
+            }
+        }
+
+        // Leaderboard
+        function updateLeaderboard() {
+            const topUploaders = users
+                .filter(u => u.role === 'student')
+                .map(u => ({
+                    ...u,
+                    uploadCount: materials.filter(m => m.uploaderId === u.id).length
+                }))
+                .sort((a, b) => b.uploadCount - a.uploadCount)
+                .slice(0, 10);
+
+            document.getElementById('leaderboardList').innerHTML = topUploaders.map((u, i) => `
+                <div style="display: flex; justify-content: space-between; padding: 1rem; border-bottom: 1px solid var(--border);">
+                    <div>
+                        <strong>#${i + 1} ${u.name}</strong>
+                        <div style="color: var(--text-light); font-size: 0.9rem;">${u.uploadCount} Uploads</div>
+                    </div>
+                    <div style="font-size: 1.5rem;">
+                        ${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Admin Panel
+        function switchAdminTab(tab) {
+            document.querySelectorAll('[id$="Tab"]').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+            document.getElementById(tab + 'Tab').classList.add('active');
+            event.target.classList.add('active');
+
+            if (tab === 'users') updateUsersList();
+            if (tab === 'moderation') updateModerationQueue();
+        }
+
+        function updateAdminPanel() {
+            document.getElementById('adminTotalUsers').textContent = users.length;
+            document.getElementById('adminTotalMaterials').textContent = materials.length;
+            document.getElementById('adminTotalDownloads').textContent = materials.reduce((sum, m) => sum + m.downloads, 0);
+            document.getElementById('adminPendingApprovals').textContent = materials.filter(m => m.status === 'pending').length;
+
+            const subjectCounts = {};
+            materials.forEach(m => {
+                subjectCounts[m.subject] = (subjectCounts[m.subject] || 0) + 1;
+            });
+
+            document.getElementById('topSubjects').innerHTML = Object.entries(subjectCounts)
+                .sort((a, b) => b[1] - a[1])
+                .map(([subject, count]) => `
+                    <div style="display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid var(--border);">
+                        <strong>${subject}</strong>
+                        <span>${count} Materialien</span>
+                    </div>
+                `).join('');
+        }
+
+        function updateUsersList() {
+            document.getElementById('usersList').innerHTML = users.map(u => `
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 0.75rem;">
+                    <div>
+                        <strong>${u.name}</strong>
+                        <div style="color: var(--text-light); font-size: 0.85rem;">${u.email}</div>
+                        <div style="color: var(--text-light); font-size: 0.85rem;">🔑 ${u.role === 'admin' ? 'Administrator' : 'Schüler'}</div>
+                    </div>
+                    <button class="btn btn-danger btn-sm">Sperren</button>
+                </div>
+            `).join('');
+        }
+
+        function updateModerationQueue() {
+            const pending = materials.filter(m => m.status === 'pending');
+            document.getElementById('moderationQueue').innerHTML = pending.length === 0
+                ? '<p style="color: var(--text-light);">✓ Keine ausstehenden Genehmigungen</p>'
+                : pending.map(m => `
+                    <div style="border: 1px solid var(--border); border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+                        <strong>${m.title}</strong>
+                        <div style="color: var(--text-light); font-size: 0.9rem; margin: 0.5rem 0;">
+                            ${m.uploader} • ${m.subject} • ${m.type}
+                        </div>
+                        <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                            <button class="btn btn-success btn-sm" onclick="approveMaterial(${m.id})">✓ Genehmigen</button>
+                            <button class="btn btn-danger btn-sm" onclick="rejectMaterial(${m.id})">✗ Ablehnen</button>
+                        </div>
+                    </div>
+                `).join('');
+        }
+
+        function approveMaterial(materialId) {
+            const material = materials.find(m => m.id === materialId);
+            material.status = 'approved';
+            showToast('✅ Material genehmigt', 'success');
+            updateModerationQueue();
+            updateAdminPanel();
+        }
+
+        function rejectMaterial(materialId) {
+            materials = materials.filter(m => m.id !== materialId);
+            showToast('❌ Material abgelehnt', 'success');
+            updateModerationQueue();
+            updateAdminPanel();
+        }
+
+        // Toast
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Modal Close on Outside Click
+        document.getElementById('materialModal').addEventListener('click', e => {
+            if (e.target.id === 'materialModal') closeMaterialModal();
+        });
+    </script>
+</body>
+</html>
